@@ -30,6 +30,7 @@
       # KWIN_LOG_PERFORMANCE_DATA = "1";
       QT_LOGGING_RULES = "kwin_*.debug=true;qt.*.debug=false";
       QT_FORCE_STDERR_LOGGING = "1";
+      KWIN_DISABLE_UDMABUF_IMPORT = "1";
       XCURSOR_THEME = "Breeze";
       XCURSOR_SIZE = "48";
     };
@@ -37,19 +38,12 @@
     security.pam.services.plasma-login-manager.kwallet.enable = true;
     security.pam.services."flover".kwallet.enable = false;
 
-    home-manager.users."flover" =
-      { config, pkgs, ... }:
-      {
-        home.pointerCursor = {
-          enable = true;
-          name = "Breeze";
-          package = pkgs.kdePackages.breeze-icons;
-          size = 48;
-          gtk.enable = true;
-          x11.enable = true;
-        };
+    xdg.portal = {
+      enable = true;
 
-        home.stateVersion = "26.05";
-      };
+      extraPortals = with pkgs; [
+        kdePackages.xdg-desktop-portal-kde
+      ];
+    };
   };
 }

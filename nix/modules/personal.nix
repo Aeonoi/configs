@@ -141,8 +141,10 @@
       enable = true;
       commandLineArgs = [
         "--enable-features=VaapiVideoDecoder"
+        "--ozone-platform=wayland"
         "--enable-blink-features=MiddleClickAutoscroll"
         "--hardware-media-key-handling=false"
+        "--password-store=gnome-libsecret"
       ];
     };
 
@@ -168,8 +170,9 @@
       xdg.configFile."electron-flags.conf".text = ''
         --enable-features=UseOzonePlatform
         --ozone-platform=wayland
-        "--enable-blink-features=MiddleClickAutoscroll"
+        --enable-blink-features=MiddleClickAutoscroll
       '';
+      home.stateVersion = "26.05";
     };
   };
 }

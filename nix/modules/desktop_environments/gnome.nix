@@ -1,5 +1,10 @@
 # Gnome Desktop Environment
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   options = {
@@ -59,7 +64,7 @@
 
     services.gnome.gnome-keyring.enable = true;
 
-    home-manager.users."flover" = 
+    home-manager.users."flover" =
       { config, pkgs, ... }:
       {
         home.pointerCursor = {
@@ -82,7 +87,7 @@
               color-scheme = "prefer-dark";
               enable-hot-corners = false;
             };
-            # "org/gnome/mutter/wayland" = { 
+            # "org/gnome/mutter/wayland" = {
             #   xwayland-scaling-factor = 1;
             # };
           };

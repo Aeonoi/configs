@@ -25,10 +25,10 @@ files = ["noctalia.toml"]
 #
 [general]
 show_cheatsheet = false
-autostart = ["noctalia"]
+autostart = ["noctalia", "firefox"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
-# xwayland_native_resolution = true
+xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
 # Turn this off to run your own manager, such as xsettingsd.
 # xwayland_xsettings = false
@@ -104,8 +104,8 @@ workspaces=["1","2","3","4","5","6","7"]
 
 [appearance]
 # blur.radius = 4
-# border_width = 3
-corner_radius = 0
+border_width = 3
+corner_radius = 6
 shadow = { enabled = false, softness = 8, offset_x = 0, offset_y = 0 }
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
@@ -294,7 +294,7 @@ follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses afte
 "Alt+P" = { action = "window-toggle-pinned", repeat = false }
 "Alt+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Alt+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Alt+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Alt+Shift+F" = { action = "window-toggle-maximize", repeat = false }
 "Alt+R" = "window-cycle-primary-extent"
 "Alt+Shift+R" = "window-cycle-primary-extent-back"
 "Alt+Minus" = "window-modify-primary-extent -0.02"
@@ -352,7 +352,7 @@ follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses afte
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
 gap = 4
-mode = "stacking"
+mode = "scrolling"
 # mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.333, 0.5, 0.667]
 
@@ -399,6 +399,10 @@ default_extent_fraction = 0.5
 # moves anything behind them.
 [[window_rule]]
 blur = true
+
+[[window_rule]]
+match.app_id = "^firefox$"
+default_floating_size_px = { width = 1920, height = 1080 }
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"

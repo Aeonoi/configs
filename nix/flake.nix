@@ -12,21 +12,28 @@
 
   };
 
-  outputs = { self, nixpkgs, nixos-hardware, ... }@inputs:
-  let
-    hosts = [
-      "flover-nixos" # p1g4
-    ];
-  in
-  {
-    nixosConfigurations = nixpkgs.lib.genAttrs hosts (name:
-      nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./hosts/${name}
-          inputs.home-manager.nixosModules.default
-        ];
-      }
-    );
-  };
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixos-hardware,
+      ...
+    }@inputs:
+    let
+      hosts = [
+        "flover-nixos" # p1g4
+      ];
+    in
+    {
+      nixosConfigurations = nixpkgs.lib.genAttrs hosts (
+        name:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/${name}
+            inputs.home-manager.nixosModules.default
+          ];
+        }
+      );
+    };
 }
