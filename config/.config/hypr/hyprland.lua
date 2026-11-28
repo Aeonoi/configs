@@ -25,7 +25,7 @@ hl.monitor({
 	scale = "2",
 })
 hl.monitor({
-	output = "HDMI-A-2",
+	output = "HDMI-A-1",
 	mode = "1920x1080@165.00Hz",
 	position = "auto",
 	scale = "1",
@@ -96,7 +96,7 @@ hl.config({
 		-- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
 		allow_tearing = false,
 
-		layout = "dwindle",
+		layout = "scrolling",
 	},
 
 	decoration = {
@@ -284,7 +284,7 @@ hl.bind(
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.window.kill())
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle", layout_aware = true }))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))

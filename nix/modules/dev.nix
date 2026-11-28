@@ -42,6 +42,8 @@
     texlab
     bash-language-server
     lua-language-server
+
+    opencode
   ];
 
   # Make uv able to execute Python (and more)

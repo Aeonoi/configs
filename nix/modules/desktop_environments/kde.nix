@@ -1,5 +1,10 @@
 # KDE Desktop Environment
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   options = {
@@ -22,22 +27,17 @@
 
     environment.sessionVariables = {
       # KWIN_DRM_DISABLE_TRIPLE_BUFFERING = "1";
-      KWIN_LOG_PERFORMANCE_DATA = "1";
+      # KWIN_LOG_PERFORMANCE_DATA = "1";
       QT_LOGGING_RULES = "kwin_*.debug=true;qt.*.debug=false";
       QT_FORCE_STDERR_LOGGING = "1";
       XCURSOR_THEME = "Breeze";
       XCURSOR_SIZE = "48";
     };
 
-    services.displayManager = {
-      autoLogin.enable = true;
-      autoLogin.user = "flover";
-    };
-
     security.pam.services.plasma-login-manager.kwallet.enable = true;
     security.pam.services."flover".kwallet.enable = false;
 
-    home-manager.users."flover" = 
+    home-manager.users."flover" =
       { config, pkgs, ... }:
       {
         home.pointerCursor = {

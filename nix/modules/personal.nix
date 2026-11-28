@@ -1,5 +1,10 @@
 # Personal machine configuration (Services + GUI)
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -126,6 +131,7 @@
         "privacy.trackingprotection.enabled" = true;
         "dom.security.https_only_mode" = true;
         "media.ffmpeg.vaapi.enabled" = true;
+        "media.hardwaremediakeys.enabled" = false;
         "ui.key.menuAccessKeyFocuses" = false;
         "general.autoScroll" = true;
       };
@@ -136,6 +142,7 @@
       commandLineArgs = [
         "--enable-features=VaapiVideoDecoder"
         "--enable-blink-features=MiddleClickAutoscroll"
+        "--hardware-media-key-handling=false"
       ];
     };
 
@@ -155,13 +162,13 @@
       stow
       mpv
       ani-cli
-      texlab
     ];
 
     home-manager.users."flover" = { config, pkgs, ... }: {
       xdg.configFile."electron-flags.conf".text = ''
         --enable-features=UseOzonePlatform
         --ozone-platform=wayland
+        "--enable-blink-features=MiddleClickAutoscroll"
       '';
     };
   };

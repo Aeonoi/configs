@@ -16,7 +16,7 @@
 files = []
 
 [include.optional]
-files = []
+files = ["noctalia.toml"]
 
 # ==============================================================================
 # General
@@ -47,9 +47,9 @@ autostart = ["noctalia"]
 # `umbriel outputs`.
 # https://docs.noctalia.dev/umbriel/configuration/#events
 #
-# [events]
-# lid_close = "umbriel msg output-disable eDP-1"
-# lid_open = "umbriel msg output-enable eDP-1"
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
 
 # ==============================================================================
 # Screencast
@@ -83,11 +83,17 @@ vrr = "fullscreen"
 hdr = "auto"
 workspaces=["8","9","10"]
 
+[output.HDMI-A-1]
+mode = "1920x1080@165"
+position = [1920, 0]
+scale = 1.0
+workspaces=["1","2","3","4","5","6","7"]
+
 [output.HDMI-A-2]
 mode = "1920x1080@165"
 position = [1920, 0]
 scale = 1.0
-workspaces=7
+workspaces=["1","2","3","4","5","6","7"]
 
 
 # ==============================================================================
@@ -180,8 +186,6 @@ shadow = { enabled = false, softness = 8, offset_x = 0, offset_y = 0 }
 # Enable NumLock for the first physical keyboard; later devices inherit current locks.
 # https://docs.noctalia.dev/umbriel/input/
 #
-[input]
-focus.follows_mouse=true
 #
 [input.touchpad]
 # enabled = true
@@ -213,8 +217,8 @@ numlock_toggle = true
 
 # Focus can follow the pointer across tiled, floating, and pinned windows.
 #
-# [input.focus]
-# follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
+[input.focus]
+follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
 # hover_raises = false # Hover focuses only; clicks and keybinds raise.
 
 # Confine touch input to one display.
@@ -241,7 +245,7 @@ numlock_toggle = true
 
 # Applications and session
 "Alt+Return" = { action = "spawn alacritty", repeat = false }
-"Alt+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod" = "spawn noctalia msg panel-toggle launcher"
 "Alt+Shift+Q" = { action = "window-close", repeat = false }
 # "Mod+Escape" = "session-quit"
 # "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
@@ -260,6 +264,9 @@ numlock_toggle = true
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # Focus and movement
+"Super+Left" = "window-set-region left"
+"Super+Right" = "window-set-region right"
+
 "Alt+Left" = "window-focus-left"
 "Alt+Down" = "window-focus-down"
 "Alt+Up" = "window-focus-up"
@@ -280,7 +287,7 @@ numlock_toggle = true
 
 # Window state and layout
 "Alt+Tab" = "spawn noctalia msg window-switcher hold current"
-"Alt+Shift+Tab" = "spawn noctalia msg noctalia msg window-switcher reverse"
+"Alt+Shift+Tab" = "spawn noctalia msg noctalia msg window-switcher hold reverse"
 
 "Alt+T" = { action = "window-toggle-floating", repeat = false }
 "Alt+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
@@ -310,26 +317,26 @@ numlock_toggle = true
 # "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
 # "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
 # "Mod+Ctrl+W" = "workspace-move-to-output current WEB --output DP-1"
-"Alt+1" = "workspace-switch 1 --output HDMI-A-2"
-"Alt+2" = "workspace-switch 2 --output HDMI-A-2"
-"Alt+3" = "workspace-switch 3 --output HDMI-A-2"
-"Alt+4" = "workspace-switch 4 --output HDMI-A-2"
-"Alt+5" = "workspace-switch 5 --output HDMI-A-2"
-"Alt+6" = "workspace-switch 6 --output HDMI-A-2"
-"Alt+7" = "workspace-switch 7 --output HDMI-A-2"
-"Alt+8" = "workspace-switch 1 --output eDP-1"
-"Alt+9" = "workspace-switch 2 --output eDP-1"
-"Alt+0" = "workspace-switch 3 --output eDP-1"
-"Alt+Shift+1" = "window-move-to-workspace 1 --output HDMI-A-2"
-"Alt+Shift+2" = "window-move-to-workspace 2 --output HDMI-A-2"
-"Alt+Shift+3" = "window-move-to-workspace 3 --output HDMI-A-2"
-"Alt+Shift+4" = "window-move-to-workspace 4 --output HDMI-A-2"
-"Alt+Shift+5" = "window-move-to-workspace 5 --output HDMI-A-2"
-"Alt+Shift+6" = "window-move-to-workspace 6 --output HDMI-A-2"
-"Alt+Shift+7" = "window-move-to-workspace 7 --output HDMI-A-2"
-"Alt+Shift+8" = "window-move-to-workspace 1 --output eDP-1"
-"Alt+Shift+9" = "window-move-to-workspace 2 --output eDP-1"
-"Alt+Shift+0" = "window-move-to-workspace 3 --output eDP-1"
+"Alt+1" = "workspace-switch --name 1"
+"Alt+2" = "workspace-switch --name 2"
+"Alt+3" = "workspace-switch --name 3"
+"Alt+4" = "workspace-switch --name 4"
+"Alt+5" = "workspace-switch --name 5"
+"Alt+6" = "workspace-switch --name 6"
+"Alt+7" = "workspace-switch --name 7"
+"Alt+8" = "workspace-switch --name 8"
+"Alt+9" = "workspace-switch --name 9"
+"Alt+0" = "workspace-switch --name 10"
+"Alt+Shift+1" = "window-move-to-workspace --name 1"
+"Alt+Shift+2" = "window-move-to-workspace --name 2"
+"Alt+Shift+3" = "window-move-to-workspace --name 3"
+"Alt+Shift+4" = "window-move-to-workspace --name 4"
+"Alt+Shift+5" = "window-move-to-workspace --name 5"
+"Alt+Shift+6" = "window-move-to-workspace --name 6"
+"Alt+Shift+7" = "window-move-to-workspace --name 7"
+"Alt+Shift+8" = "window-move-to-workspace --name 8"
+"Alt+Shift+9" = "window-move-to-workspace --name 9"
+"Alt+Shift+0" = "window-move-to-workspace --name 10"
 
 # Scratchpad
 # "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
@@ -345,7 +352,7 @@ numlock_toggle = true
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
 gap = 4
-mode = "scrolling"
+mode = "stacking"
 # mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.333, 0.5, 0.667]
 

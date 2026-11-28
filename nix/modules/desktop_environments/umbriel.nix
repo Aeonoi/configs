@@ -18,13 +18,32 @@
       zathura
       imv
       poppler-utils
+      wl-clipboard-rs
     ];
 
     programs.noctalia.enable = true;
+    programs.umbriel.portalPackage = pkgs.xdg-desktop-portal-umbriel;
     services.displayManager.noctalia-greeter.enable = true;
 
     programs.umbriel = {
       enable = true;
+    };
+
+    xdg.mime = {
+      enable = true;
+      defaultApplications = {
+        "application/pdf" = [ "org.pwmt.zathura.desktop" ];
+        "application/xps" = [ "org.pwmt.zathura.desktop" ];
+        "application/vnd.ms-xpsdocument" = [ "org.pwmt.zathura.desktop" ];
+        "image/gif" = [ "imv.desktop" ];
+        "image/jpeg" = [ "imv.desktop" ];
+        "image/jpg" = [ "imv.desktop" ];
+        "image/png" = [ "imv.desktop" ];
+        "x-scheme-handler/http" = [ "firefox.desktop" ];
+        "x-scheme-handler/https" = [ "firefox.desktop" ];
+        "text/html" = [ "firefox.desktop" ];
+        "text/plain" = [ "nvim.desktop" ];
+      };
     };
 
     home-manager.users."flover" = { config, pkgs, ... }: {
@@ -83,23 +102,6 @@
       home.file.".Xresources".text = ''
         Xft.dpi: 192
       '';
-
-      xdg.mimeApps = {
-        enable = true;
-        defaultApplications = {
-          "application/pdf" = [ "org.pwmt.zathura.desktop" ];
-          "application/xps" = [ "org.pwmt.zathura.desktop" ];
-          "application/vnd.ms-xpsdocument" = [ "org.pwmt.zathura.desktop" ];
-          "image/gif" = [ "imv.desktop" ];
-          "image/jpeg" = [ "imv.desktop" ];
-          "image/jpg" = [ "imv.desktop" ];
-          "image/png" = [ "imv.desktop" ];
-          "x-scheme-handler/http" = [ "firefox.desktop" ];
-          "x-scheme-handler/https" = [ "firefox.desktop" ];
-          "text/html" = [ "firefox.desktop" ];
-          "text/plain" = [ "nvim.desktop" ];
-        };
-      };
 
       home.stateVersion = "26.05";
     };
