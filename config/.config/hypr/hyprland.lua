@@ -23,6 +23,8 @@ hl.monitor({
 	mode = "3840x2400@60.00Hz",
 	position = "0x0",
 	scale = "2",
+    vrr = 1,
+    cm = "auto",
 })
 hl.monitor({
 	output = "HDMI-A-1",
@@ -127,6 +129,10 @@ hl.config({
 			vibrancy = 0.1696,
 		},
 	},
+
+    render = {
+       cm_auto_hdr = 0,
+    },
 
 	animations = {
 		enabled = true,
