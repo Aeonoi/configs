@@ -26,7 +26,7 @@ files = ["noctalia.toml"]
 [general]
 show_cheatsheet = false
 autostart = ["noctalia", "firefox"]
-# xwayland = false
+xwayland = true # Required for Steam, games, etc
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
@@ -79,8 +79,8 @@ lid_open = "umbriel msg output-enable eDP-1"
 mode = "38840x2400@60"
 position = [0, 0]
 scale = 2.0
-vrr = "fullscreen"
-hdr = "auto"
+# vrr = "fullscreen"
+# hdr = "auto"
 workspaces=["8","9","10"]
 
 [output.HDMI-A-1]
@@ -104,8 +104,8 @@ workspaces=["1","2","3","4","5","6","7"]
 
 [appearance]
 # blur.radius = 4
-border_width = 3
-corner_radius = 6
+border_width = 5
+corner_radius = 10
 shadow = { enabled = false, softness = 8, offset_x = 0, offset_y = 0 }
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
@@ -187,6 +187,11 @@ shadow = { enabled = false, softness = 8, offset_x = 0, offset_y = 0 }
 # https://docs.noctalia.dev/umbriel/input/
 #
 #
+[input.cursor]
+theme = "Adwaita"
+size = 24
+hardware_cursor = false
+
 [input.touchpad]
 # enabled = true
 tap = true
@@ -213,7 +218,7 @@ scroll_wheel_step = 60
 # scroll_button_lock = false
 
 [input.keyboard]
-numlock_toggle = true
+numlock_toggle = false
 
 # Focus can follow the pointer across tiled, floating, and pinned windows.
 #
@@ -351,7 +356,7 @@ follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses afte
 # their most recently focused row when focus leaves and later returns.
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
-gap = 4
+gap = 5
 mode = "scrolling"
 # mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.333, 0.5, 0.667]

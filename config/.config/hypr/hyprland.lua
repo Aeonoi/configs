@@ -30,6 +30,12 @@ hl.monitor({
 	position = "auto",
 	scale = "1",
 })
+hl.monitor({
+	output = "HDMI-A-2",
+	mode = "1920x1080@165.00Hz",
+	position = "auto",
+	scale = "1",
+})
 
 for i = 1, 6 do
 	hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-2" })
@@ -80,10 +86,10 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
 	general = {
-		gaps_in = 0,
-		gaps_out = 0,
+		gaps_in = 3,
+		gaps_out = 3,
 
-		border_size = 2,
+		border_size = 3,
 
 		col = {
 			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
@@ -96,12 +102,12 @@ hl.config({
 		-- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
 		allow_tearing = false,
 
-		layout = "dwindle",
+		layout = "scrolling",
 	},
 
 	decoration = {
-		rounding = 0,
-		rounding_power = 2,
+		rounding = 10,
+		rounding_power = 5,
 
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
@@ -235,12 +241,16 @@ hl.gesture({
 ---- KEYBINDINGS ----
 ---------------------
 
+---------------------
+----   NOCTALIA  ----
+---------------------
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
-
 hl.bind(superMod .. " + L", hl.dsp.exec_cmd(ipc .. "session lock-and-suspend"))
-
 hl.bind(superMod .. " + B", hl.dsp.exec_cmd(ipc .. "power-cycle"))
 
+-- Tab Switcher
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold current"))
+hl.bind(mainMod .. " + Shift + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold reverse"))
 
 -- Screenshot a monitor
 hl.bind("PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen pick"))
@@ -248,32 +258,9 @@ hl.bind("PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen pick"))
 hl.bind(mainMod .. " +  SHIFT + S", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 
 ---------------------
----  GROUPING     ---
----------------------
-
--- Toggle current window to be a group or stack in other window manager lingo
-hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
-
-hl.bind(mainMod .. " + TAB", hl.dsp.group.next())
-hl.bind(mainMod .. "+ SHIFT + TAB", hl.dsp.group.prev())
-
--- Move current window into an existing tab group or create a new one
-hl.bind(mainMod .. " + CTRL + LEFT", hl.dsp.window.move({ into_or_create_group = "left" }))
-hl.bind(mainMod .. " + CTRL + RIGHT", hl.dsp.window.move({ into_or_create_group = "right" }))
-hl.bind(mainMod .. " + CTRL + UP", hl.dsp.window.move({ into_or_create_group = "up" }))
-hl.bind(mainMod .. " + CTRL + DOWN", hl.dsp.window.move({ into_or_create_group = "down" }))
-
--- Reorder the current window's position within its own group
-hl.bind(mainMod .. " + SHIFT + LEFT", hl.dsp.window.move({ out_of_group = "left" }))
-hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.window.move({ out_of_group = "right" }))
-hl.bind(mainMod .. " + SHIFT + UP", hl.dsp.window.move({ out_of_group = "up" }))
-hl.bind(mainMod .. " + SHIFT + DOWN", hl.dsp.window.move({ out_of_group = "down" }))
-
----------------------
 
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(
 	mainMod .. " + O",
 	hl.dsp.exec_cmd(
@@ -284,7 +271,9 @@ hl.bind(
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.window.kill())
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle", layout_aware = true }))
+-- hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle", layout_aware = true }))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))

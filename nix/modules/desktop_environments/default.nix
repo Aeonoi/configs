@@ -14,7 +14,7 @@
   # Best to just keep one to avoid conflicting config, themes, etc
   gnome.enable = false;
   kde.enable = false;
-  hyprland.enable = false;
+  hyprland.enable = true;
   sway.enable = false;
-  umbriel.enable = true;
+  umbriel.enable = false;
 }

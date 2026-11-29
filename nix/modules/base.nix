@@ -23,6 +23,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    man-pages
     dig
     file
     git
