@@ -14,6 +14,13 @@
     poppler-utils
     wl-clipboard-rs
     gnome-keyring
+
+    brightnessctl
+    playerctl
+    dhcpcd
+    iw
+    wl-mirror
+    libinput
   ];
 
   services.gnome.gnome-keyring.enable = true;

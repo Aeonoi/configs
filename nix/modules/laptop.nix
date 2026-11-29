@@ -21,7 +21,7 @@
   services.logind.settings.Login.HandlePowerKey = "suspend-then-hibernate";
   services.logind.settings.Login.HandlePowerKeyLongPress = "poweroff";
 
-  # Better power management with Tuned 
+  # Better power management with Tuned
   services.power-profiles-daemon.enable = false;
 
   services.tuned.enable = true;
@@ -36,11 +36,4 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    brightnessctl
-    dhcpcd
-    iw
-    wl-mirror
-    libinput
-  ];
 }
