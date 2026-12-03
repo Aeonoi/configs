@@ -40,6 +40,7 @@ hl.monitor({
 })
 
 for i = 1, 6 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-1" })
 	hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-2" })
 end
 
@@ -69,8 +70,8 @@ end)
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_SIZE", "48")
+hl.env("HYPRCURSOR_SIZE", "48")
 
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
@@ -293,14 +294,16 @@ hl.bind(mainMod .. " + SHIFT + j", hl.dsp.window.move({ direction = "down" }))
 hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.move({ direction = "right" }))
 
 -- Resize windows
-local resizeUnit = 20
+local resizeUnit = 35
 hl.bind(
-	mainMod .. " + CTRL + l",
+	-- mainMod .. " + CTRL + l",
+	mainMod .. " + equal",
 	hl.dsp.window.resize({ x = resizeUnit, y = 0, relative = true }),
 	{ repeating = true }
 )
 hl.bind(
-	mainMod .. " + CTRL + h",
+	mainMod .. " + minus",
+	-- mainMod .. " + CTRL + h",
 	hl.dsp.window.resize({ x = -resizeUnit, y = 0, relative = true }),
 	{ repeating = true }
 )

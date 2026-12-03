@@ -8,6 +8,7 @@
     ./hyprland.nix
     ./sway.nix
     ./umbriel.nix
+    ./cosmic.nix
   ];
 
   # Enable desktop environment that you want
@@ -17,4 +18,5 @@
   hyprland.enable = true;
   sway.enable = false;
   umbriel.enable = false;
+  cosmic.enable = false;
 }
