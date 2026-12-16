@@ -170,6 +170,9 @@
       stow
       mpv
       ani-cli
+
+      # LaTex
+      texliveFull
     ];
 
     home-manager.users."flover" = { config, pkgs, ... }: {
