@@ -7,10 +7,6 @@
 }:
 
 {
-  imports = [
-    ./wm.nix
-  ];
-
   options = {
     hyprland.enable = lib.mkEnableOption "enables Hyprland";
   };

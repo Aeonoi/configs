@@ -22,12 +22,17 @@
       enable = true;
     };
 
+    environment.gnome.excludePackages = with pkgs; [
+      gnome-tour
+    ];
+
     environment.systemPackages = with pkgs; [
       nautilus
       papers
       loupe
 
-      # ghostty
+      hunspellDicts.en_US
+
       ptyxis
 
       # Themes the app titlebars
@@ -41,55 +46,38 @@
       gnomeExtensions.caffeine
       gnomeExtensions.tiling-assistant
       gnomeExtensions.vitals
-      gnomeExtensions.dash-to-panel
+      # gnomeExtensions.dash-to-panel
       gnomeExtensions.dash-to-dock
+      gnomeExtensions.blur-my-shell
       # gnomeExtensions.just-perfection
       gnomeExtensions.user-themes
       gnome-tweaks
     ];
 
-    # qt = {
-    #   enable = true;
-    #   platformTheme = "gnome";
-    #   style = "adwaita-dark";
-    # };
+    qt = {
+      enable = true;
+      platformTheme = "gnome";
+      style = "adwaita-dark";
+    };
 
+    # Security
     security.pam.services = {
       gdm.enableGnomeKeyring = true;
     };
 
     services.gnome.gnome-keyring.enable = true;
+    services.gnome.gcr-ssh-agent.enable = false;
 
-    home-manager.users."flover" =
-      { config, pkgs, ... }:
-      {
-        home.pointerCursor = {
-          enable = true;
-          name = "Adwaita";
-          package = pkgs.adwaita-icon-theme;
-          size = 32;
-          gtk.enable = true;
-          x11.enable = true;
-        };
-
-        dconf = {
-          enable = true;
-          settings = {
-            "org/gnome/desktop/interface" = {
-              text-scaling-factor = 1;
-              # icon-theme = "Adwaita";
-              icon-theme = "Gruvbox-Dark-Icons-GTK";
-              color-scheme = "prefer-dark";
-              enable-hot-corners = false;
-              gtk-theme = "Gruvbox-GTK-Theme";
-            };
-            # "org/gnome/mutter/wayland" = {
-            #   xwayland-scaling-factor = 1;
-            # };
-          };
-        };
-
-        home.stateVersion = "26.05";
+    # Input
+    i18n = {
+      inputMethod = {
+        enable = true;
+        type = "ibus";
+        ibus.engines = with pkgs.ibus-engines; [
+          libpinyin
+        ];
       };
+    };
+
   };
 }

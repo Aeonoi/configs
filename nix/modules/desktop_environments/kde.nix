@@ -32,7 +32,7 @@
       QT_FORCE_STDERR_LOGGING = "1";
       KWIN_DISABLE_UDMABUF_IMPORT = "1";
       XCURSOR_THEME = "Breeze";
-      XCURSOR_SIZE = "48";
+      # XCURSOR_SIZE = "48";
     };
 
     security.pam.services.plasma-login-manager.kwallet.enable = true;

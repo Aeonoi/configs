@@ -7,10 +7,6 @@
 }:
 
 {
-  imports = [
-    ./wm.nix
-  ];
-
   options = {
     umbriel.enable = lib.mkEnableOption "enables umbriel";
   };

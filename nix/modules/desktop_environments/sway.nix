@@ -7,10 +7,6 @@
 }:
 
 {
-  imports = [
-    ./wm.nix
-  ];
-
   options = {
     sway.enable = lib.mkEnableOption "enables sway";
   };

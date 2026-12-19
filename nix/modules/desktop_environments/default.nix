@@ -9,14 +9,18 @@
     ./sway.nix
     ./umbriel.nix
     ./cosmic.nix
+    # ./wm.nix
   ];
 
   # Enable desktop environment that you want
   # Best to just keep one to avoid conflicting config, themes, etc
-  gnome.enable = false;
+  # If using a tiling window manager, import wm.nix
+  gnome.enable = true;
   kde.enable = false;
-  hyprland.enable = true;
+
+  hyprland.enable = false;
   sway.enable = false;
   umbriel.enable = false;
+
   cosmic.enable = false;
 }
