@@ -22,5 +22,8 @@
     mangohud
     nvtop
     mesa-demos
+
+    # games
+    osu-lazer-bin
   ];
 }

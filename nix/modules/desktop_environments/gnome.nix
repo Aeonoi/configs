@@ -46,7 +46,6 @@
       gnomeExtensions.caffeine
       gnomeExtensions.tiling-assistant
       gnomeExtensions.vitals
-      # gnomeExtensions.dash-to-panel
       gnomeExtensions.dash-to-dock
       gnomeExtensions.blur-my-shell
       # gnomeExtensions.just-perfection

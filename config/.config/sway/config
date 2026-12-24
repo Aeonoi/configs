@@ -9,7 +9,7 @@ set $down j
 set $up k
 set $right l
 # Your preferred terminal emulator
-set $term alacritty
+set $term kitty
 set $menu j4-dmenu-desktop --dmenu="wmenu" --no-generic --display-binary --term="$term"
 
 ### Output configuration
@@ -100,10 +100,10 @@ output $monitor mode 1920x1080@165Hz pos 1920 0 scale 1
     bindsym $alt+$up focus up
     bindsym $alt+$right focus right
     # Or use $mod+[up|down|left|right]
-    bindsym $alt+Left focus left
-    bindsym $alt+Down focus down
-    bindsym $alt+Up focus up
-    bindsym $alt+Right focus right
+    # bindsym $alt+Left focus left
+    # bindsym $alt+Down focus down
+    # bindsym $alt+Up focus up
+    # bindsym $alt+Right focus right
 
     # Move the focused window with the same, but add Shift
     bindsym $alt+Shift+$left move left
@@ -288,7 +288,7 @@ for_window [title="(?:Open|Save) (?:File|Folder|As)"] floating enable, resize se
 # Noctalia stuff 
 exec noctalia
 bindsym $alt+Tab exec "noctalia msg window-switcher hold current"
-bindsym $alt+Shift+Tab exec "noctalia msg noctalia msg window-switcher hold reverse"
+bindsym $alt+Shift+Tab exec "noctalia msg window-switcher hold current reverse"
 bindsym $mod+B exec "noctalia msg power-cycle"
 # exec mako
 # exec wlsunset -s 18:00 -S 06:30 -t 3000 -T 6500 -d 800

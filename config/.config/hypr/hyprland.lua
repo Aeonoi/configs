@@ -257,7 +257,7 @@ hl.bind(superMod .. " + B", hl.dsp.exec_cmd(ipc .. "power-cycle"))
 
 -- Tab Switcher
 hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold current"))
-hl.bind(mainMod .. " + Shift + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold reverse"))
+hl.bind(mainMod .. " + Shift + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold current reverse"))
 
 -- Screenshot a monitor
 hl.bind("PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen pick"))

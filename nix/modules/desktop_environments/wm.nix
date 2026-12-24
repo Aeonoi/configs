@@ -1,4 +1,4 @@
-# Hyprland with Noctalia
+# Configurations that is great for tiling window managers
 {
   config,
   lib,
@@ -7,10 +7,11 @@
 }:
 {
   environment.systemPackages = with pkgs; [
-    ranger
-    alacritty
-    zathura
+    nautilus
+    kitty
     imv
+    vlc
+    zathura
     poppler-utils
     wl-clipboard-rs
     gnome-keyring
